@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>驚喜大輪盤 - 必中 100 萬版</title>
+    <style>
+        /* CSS 樣式直接寫在這裡 */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(circle, #2c3e50, #000000);
+            color: white;
+            font-family: "Microsoft JhengHei", sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            color: #f1c40f;
+            text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+            margin-bottom: 30px;
+        }
+
+        .wheel-wrapper {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            margin: 0 auto 30px;
+            border: 10px solid #f39c12;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* 指針 */
+        .pointer {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            color: #e74c3c;
+            z-index: 100;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            transition: transform 5s cubic-bezier(0.15, 0, 0.15, 1);
+            background: #fff;
+        }
+
+        .segment {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            transform-origin: 100% 100%;
+            /* 每個區塊旋轉 45 度 */
+            transform: rotate(calc(45deg * var(--i))) skewY(-45deg);
+            background-color: var(--color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .segment span {
+            transform: skewY(45deg) rotate(22.5deg);
+            position: absolute;
+            right: 10px;
+            top: 45px;
+            font-weight: bold;
+            color: #333;
+            width: 85px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        #spin-btn {
+            padding: 15px 50px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(#e74c3c, #c0392b);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 5px #952b23, 0 10px 20px rgba(0,0,0,0.3);
+            transition: 0.1s;
+        }
+
+        #spin-btn:active {
+            box-shadow: 0 2px #952b23;
+            transform: translateY(3px);
+        }
+
+        #spin-btn:disabled {
+            background: #7f8c8d;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>💰 命運百萬大輪盤 💰</h1>
+        
+        <div class="wheel-wrapper">
+            <div class="pointer">▼</div>
+            <div id="wheel" class="wheel">
+                <!-- 調整角度，讓 100 萬放在正確的索引位置 -->
+                <div class="segment" style="--i:1;--color:#ff4d4d;"><span>10 元</span></div>
+                <div class="segment" style="--i:2;--color:#ffaf40;"><span>謝謝參與</span></div>
+                <div class="segment" style="--i:3;--color:#fffa65;"><span>100 萬</span></div>
+                <div class="segment" style="--i:4;--color:#32ff7e;"><span>5 元</span></div>
+                <div class="segment" style="--i:5;--color:#7efff5;"><span>再接再厲</span></div>
+                <div class="segment" style="--i:6;--color:#18dcff;"><span>銘謝惠顧</span></div>
+                <div class="segment" style="--i:7;--color:#7d5fff;"><span>1 塊錢</span></div>
+                <div class="segment" style="--i:8;--color:#7158e2;"><span>沒中獎</span></div>
+            </div>
+        </div>
+
+        <button id="spin-btn">點我發財！</button>
+    </div>
+
+    <script>
+        const wheel = document.getElementById('wheel');
+        const btn = document.getElementById('spin-btn');
+
+        // 設定初始角度
+        let currentRotation = 0;
+
+        btn.addEventListener('click', () => {
+            btn.disabled = true;
+
+            // 計算必中 100 萬的角度：
+            // 轉盤總共 8 格，每格 45 度。
+            // 第 3 格（100萬）在初始狀態的 90deg ~ 135deg 位置。
+            // 我們需要讓它旋轉後，中心點（112.5deg）剛好停在最上方的指針處。
+            
+            const extraRounds = 8; // 固定的旋轉圈數
+            // 數學公式：(圈數 * 360) + (360 - 區塊中心角度)
+            const targetAngle = (extraRounds * 360) + (360 - 112.5);
+            
+            wheel.style.transform = `rotate(${targetAngle}deg)`;
+
+            // 動畫時間 5 秒
+            setTimeout(() => {
+                alert("🎉 恭喜發財！您獲得了 1,000,000 元獎金！ 🎉\n\n（溫馨提示：本獎金僅限本網頁虛擬娛樂使用，祝您心情愉快！）");
+                
+                // 歸零以便下次再轉，或者保持現狀
+                btn.disabled = false;
+            }, 5000);
+        });
+    </script>
+
+</body>
+</html>
